@@ -533,20 +533,19 @@ new property ~SORTED~
 #+end_src
 **** Browse url for file and line at point in GitHub (and viceversa)
 #+begin_src emacs-lisp
-  ;; TODO: Use browse-at-remote or git-link instead
   (defun my/forge-browse-url-at-point ()
     (interactive)
     (browse-url
      (concat (forge-get-url (forge-get-repository :stub))
              "/blob/"
-             (let
-                 ((commit-sha (shell-command-to-string "git rev-parse HEAD")))
-               (if
-                   (string-empty-p
-                    (shell-command-to-string (concat "git branch -r --contains " commit-sha)))
-                   (shell-command-to-string (concat "git rev-parse --short $(git symbolic-ref refs/remotes/origin/HEAD --short)"))
-                 commit-sha))
-
+             (s-trim-right
+              (let
+                  ((commit-sha (shell-command-to-string "git rev-parse HEAD")))
+                (if
+                    (string-empty-p
+                     (shell-command-to-string (concat "git branch -r --contains " commit-sha)))
+                    (shell-command-to-string (concat "git rev-parse --short $(git symbolic-ref refs/remotes/origin/HEAD --short)"))
+                  commit-sha)))
              "/"
              (magit-file-relative-name buffer-file-name)
              "#L"
