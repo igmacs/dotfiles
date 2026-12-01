@@ -865,7 +865,27 @@ configuration that leaks personal information or secrets.
               (when my-key-translation-mode
                 (define-key input-decode-map (kbd "-") (kbd "'")))))
 #+end_src
-** MacOs
+** COMMENT MacOs
+*** Better visual bell
+- Mac shows a very big and annoying yellow trinagle instead of
+  flashing the frame
+  #+begin_src emacs-lisp
+    (defvar my/mode-line-is-flashing nil)
+
+    (defun my-mode-line-bell ()
+      "Briefly flash the mode line yellow."
+      (unless my/mode-line-is-flashing
+        (let ((original-bg (face-background 'mode-line)))
+          (setq my/mode-line-is-flashing t)
+          (set-face-background 'mode-line "yellow")
+          (run-with-timer
+           0.15 nil
+           (lambda ()
+             (set-face-background 'mode-line original-bg)
+             (setq my/mode-line-is-flashing nil))))))
+
+    (setq ring-bell-function #'my-mode-line-bell)
+  #+end_src
 *** Same environment variables as a shell
 #+begin_src emacs-lisp
   (use-package exec-path-from-shell
