@@ -147,6 +147,14 @@ pre-commit run --all-files --config CONFIG_FILE --to-ref REF_DEFAULT_HEAD --from
 psql "host=HOST port=5432 dbname=DB_NAME user=DB_USER password=DB_PASSWORD"
 python -m venv ./venv
 python FILE
+rclone copy DIR mailbox:DIR --progress
+rclone copy DIR mailbox_crypt:DIR --progress
+rclone copy SOURCE DESTINATION
+rclone ls REMOTE
+rclone ld REMOTE
+rclone sync DIR mailbox:DIR --progress
+rclone sync DIR mailbox_crypt:DIR --progress
+rclone sync SOURCE DESTINATION
 read -s -p "Base64: " secret; echo "$secret" | base64 -d; echo
 read -s -p "HTML: " html; echo "$html" | tidy -q -i -wrap 0 --show-body-only auto
 read -s -p "JSON: " json; echo "$json" | jq

@@ -23,6 +23,7 @@
        "python-rope"
        "qutebrowser"
        "rbw" ;; Bitwarden client
+       "rclone"
        "ripgrep"
        "ruff"
        "rust"

@@ -128,3 +128,9 @@ shopt -s histappend # append to the history file, don't overwrite it
 
 cat ~/.me/bash_useful_history ~/.bash_history > /tmp/tmp_bash_history;
 awk '!seen[$0]++' /tmp/tmp_bash_history > ~/.bash_history;
+
+# rclone
+
+export RCLONE_CONFIG_MAILBOX_PASS="$(pass show rclone/mailbox-webdav-password)"
+export RCLONE_CONFIG_MAILBOX_CRYPT_PASSWORD="$(pass show rclone/crypt-password)"
+export RCLONE_CONFIG_MAILBOX_CRYPT_PASSWORD2="$(pass show rclone/crypt-salt)"
