@@ -219,7 +219,10 @@ to reduce noise in git diffs when changing a heading level.
   (setq org-special-ctrl-a/e 'reversed)
   (setq org-special-ctrl-k t)
 
-  (setq org-use-speed-commands t)
+  (setopt org-use-speed-commands
+          (lambda ()
+            (and (looking-at org-outline-regexp)
+                 (looking-back "^\\**"))))
   (setq org-speed-commands
         (append '(("Custom")
                   ("w" . (call-interactively 'org-copy-subtree)) ;; shadows refile speed-key
