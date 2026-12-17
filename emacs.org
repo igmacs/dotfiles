@@ -373,7 +373,7 @@ to reduce noise in git diffs when changing a heading level.
           (let* ((timestamp (match-string 0))
                  (date-in-2000 (replace-regexp-in-string "<20[0-9][0-9]-" "<2000-" timestamp)))
             (org-time-string-to-seconds date-in-2000))
-        (float-time now))))
+        (float-time))))
 #+end_src
 
 
