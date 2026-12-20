@@ -440,6 +440,34 @@ to reduce noise in git diffs when changing a heading level.
      ))
 #+end_src
 ** Completion
+*** Completion at point
+**** Built-in config
+#+begin_src emacs-lisp
+  (setq completion-cycle-threshold 3)
+  (setq tab-always-indent 'complete)
+#+end_src
+**** corfu
+#+begin_src emacs-lisp
+  (use-package corfu
+    :custom
+    (corfu-quit-at-boundary nil)
+    :config
+    (require 'corfu-quick)
+    (keymap-set corfu-map "M-q" #'corfu-quick-complete)
+    :init
+    (global-corfu-mode))
+#+end_src
+**** cape
+#+begin_src emacs-lisp
+  (use-package cape
+    :bind (("M-p" . cape-prefix-map)
+           ("ñ <tab>" . cape-prefix-map))
+    :init
+    (add-hook 'completion-at-point-functions #'cape-dabbrev)
+    (add-hook 'completion-at-point-functions #'cape-file)
+    (add-hook 'completion-at-point-functions #'cape-elisp-block))
+#+end_src
+
 *** Minibuffer Display
 **** Vertico
 #+begin_src emacs-lisp
