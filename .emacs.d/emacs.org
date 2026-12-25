@@ -1,22 +1,10 @@
-#+PROPERTY: header-args:emacs-lisp :tangle "~/.emacs.d/init.el" :comments link :results silent
+#+PROPERTY: header-args:emacs-lisp :tangle "~/.emacs.d/emacs.el" :comments link :results silent
 
 * Early init
 
 ** Lexical binding cookie
 #+begin_src emacs-lisp :comments no
   ;; -*- lexical-binding: t; -*-
-#+end_src
-
-** Other
-#+begin_src emacs-lisp
-  ;; Copied from somewhere, it's supposed to speed up the startup,
-  ;; original value is restored later
-  (setq gc-cons-threshold (* 50 1000 1000))
-
-  (add-to-list 'load-path "~/repos/built-from-source/org-mode/lisp")
-  (require 'org-loaddefs)
-
-  (setq use-dialog-box nil)
 #+end_src
 
 
