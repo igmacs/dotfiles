@@ -29,8 +29,8 @@ To install the packages managed by Guix, install Guix following the
 documentation and run `guix package -m guix-manifest.scm`
 
 To update the manifest, just run `guix package --export-manifest` and
-merge the output with guix-manifest.scm (if you don't care about
-pinning versions, it's fine to just replace it)
+merge the output with guix-manifest.scm, or check latest added
+packages with `guix package --list-generations=30d`.
 
 ### Emacs
 

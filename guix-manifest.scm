@@ -5,31 +5,80 @@
 ;; See the "Replicating Guix" section in the manual.
 
 (specifications->manifest
- (list "ansible"
+ (list
+       ;; Emacs
        "aspell" ;; GNU spell checker needed by Emacs's flyspell
        "aspell-dict-en"
        "aspell-dict-es"
-       "bluez" ;; Linux Bluetooth protocol stack
+       "direnv" ;; envrc package, to easily manage Python environments
+       "emacs"
+       "glibc-locales" ;; needed for Emacs, don't remember why
+       "isync" ;; email
+       "libtool" ;; vterm
+       "libvterm" ;; vterm
+       "mu" ;; email
+       "python-lsp-server"
+       "python-rope" ;; Python autoimport
+       "ruff"
+       "tree-sitter"
+       "tree-sitter-kotlin"
+
+       ;; Basic utilities
+       "autoconf"
+       "bash"
+       "cmake"
+       "coreutils"
        "curl"
+       "diffutils"
+       "file"
+       "findutils"
+       "gawk"
+       "git"
+       "gnupg"
+       "gperf"
+       "grep"
+       "gzip"
+       "jq"
+       "less"
+       "make"
+       "meson"
+       "nss-certs" ;; CA certificates for TLS, needed by curl, git...
+       "openjdk"
+       "pinentry" ;; passphrase prompt for gnupg
+       "sed"
+       "tar"
+       "texinfo"
+       "tree"
+       "unzip"
+       "which"
+       "xclip"
+       "xz"
+
+       ;; Others
+       "ansible"
+       "bluez" ;; Linux Bluetooth protocol stack (for sofa-away project)
        "dbus" ;; Needed by bluez
-       "direnv" ;; Used by Emacs's envrc package, to easily manage Python environments
+       "fzf"
+       "hwinfo" ;; to probe hardware when debugging
+       "iw" ;; wireless config from the command line (WiFi debugging)
+       "jupyter"
+       "libfaketime" ;; faketime: for tests that need a faked clock
        "libreoffice"
-       "libtool" ;; Needed for Emacs' vterm
+       "maven"
        "mpv" ;; Audio and video player
-       "nss-certs" ;; needed for curl to work
+       "password-store"
+       "pdftk" ;; PDF surgery: split, merge and rotate
        "pkg-config" ;; needed by bluez, or at least bluer, it's Rust interface
        "pup" ;; HTML command line parser
-       "python-lsp-server"
-       "python-rope"
        "qutebrowser"
        "rbw" ;; Bitwarden client
        "rclone"
        "ripgrep"
-       "ruff"
        "rust"
        "sqlite"
+       "stow"
        "syncthing"
        "tidy-html" ;; I use it for pretty-printing HTML in the command line
-       "tree-sitter"
        "typst"
-       "vim"))
+       "vim"
+       ))
