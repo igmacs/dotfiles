@@ -1,0 +1,17 @@
+[tools.write_file]
+sensitive_patterns = [
+    "**/.local/bin/**",
+]
+
+[tools.edit]
+sensitive_patterns = [
+    "**/.local/bin/**",
+]
+
+[tools.bash]
+allowlist_extra = [
+    "agent-sandbox ~/repos/my-repos/dotfiles",
+]
+sensitive_file_patterns = [
+    "**/.local/bin/**",
+]

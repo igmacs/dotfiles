@@ -1,0 +1,43 @@
+theme = "nord"
+applied_migrations = [
+    "bash_read_only_defaults_v1",
+]
+active_model = "zai-glm-5-3"
+default_approval_policy = "smart-approve"
+approval_timeout_seconds = 60
+
+[[models]]
+thinking = "max"
+alias = "zai-glm-5-3"
+
+[tools.bash]
+allowlist_extra = [
+    "git add",
+    "git commit",
+    "git show",
+    "rg",
+    "ruff",
+]
+
+sensitive_file_patterns = [
+    "**/.gnupg/**",
+    "**/.ssh/**",
+]
+
+[tools.read_file]
+sensitive_patterns = [
+    "**/.ssh/**",
+    "**/.gnupg/**",
+]
+
+[tools.write_file]
+outside_workdir = "ask"
+
+[tools.edit]
+outside_workdir = "ask"
+
+[tools.connector_web_search_open_url]
+permission = "always"
+
+[tools.connector_web_search_web_search]
+permission = "always"

@@ -1,0 +1,10 @@
+#!/bin/sh
+
+dir=$(realpath -m -- "$1")
+shift
+
+guix shell --pure --container -p "$HOME/.guix-profile" \
+    --no-cwd \
+    --share="$dir" \
+    --cwd="$dir" \
+    -- "$@"

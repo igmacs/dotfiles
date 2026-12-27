@@ -134,3 +134,6 @@ awk '!seen[$0]++' /tmp/tmp_bash_history > ~/.bash_history;
 export RCLONE_CONFIG_MAILBOX_PASS="$(pass show rclone/mailbox-webdav-password)"
 export RCLONE_CONFIG_MAILBOX_CRYPT_PASSWORD="$(pass show rclone/crypt-password)"
 export RCLONE_CONFIG_MAILBOX_CRYPT_PASSWORD2="$(pass show rclone/crypt-salt)"
+
+# Vibe
+export VIBE_HOME="$HOME/.mistral-vibe"
