@@ -118,6 +118,21 @@ package.el
 
   (global-set-key (kbd "C-c b k") #'my/key-binding-as-kbd)
 #+end_src
+** My Keymaps, Prefixes & Bindings
+*** ñ keymap
+#+begin_src emacs-lisp
+  (define-prefix-command 'my/ñ-map)
+
+  (global-set-key (kbd "ñ") 'my/ñ-map)
+
+  (define-key 'my/ñ-map (kbd "ñ")
+              (lambda () (interactive) (insert "ñ")))
+
+  (dolist (char '("a" "e" "i" "o" "u" "á" "é" "í" "ó" "ú"))
+    (define-key 'my/ñ-map (kbd char)
+                (lambda () (interactive) (insert (concat "ñ" char)))))
+#+end_src
+
 
 
 * UI/UX
